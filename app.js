@@ -86,7 +86,7 @@ renderAll();
 
 // BSX 2.0 — navigation, keyboard and adaptive controls
 const mobileQuery=matchMedia('(max-width:900px)');
-function setMenu(open,restore=false){open=open&&mobileQuery.matches;$('#sidebar').classList.toggle('open',open);$('#menuScrim').classList.toggle('open',open);$('#mobileMenu').setAttribute('aria-expanded',String(open));$('#mobileMenu').setAttribute('aria-label',open?'Fechar menu':'Abrir menu');$('#sidebar').inert=mobileQuery.matches&&!open; if(open)$('#sidebar .nav-link.active')?.focus();else if(restore)$('#mobileMenu').focus();}
+function setMenu(open,restore=false){$('#sidebar').classList.toggle('open',open);$('#menuScrim').classList.toggle('open',open);$('#mobileMenu').setAttribute('aria-expanded',String(open));$('#mobileMenu').setAttribute('aria-label',open?'Fechar menu':'Abrir menu');$('#sidebar').inert=!open;document.body.classList.toggle('menu62-open',open); if(open)$('#sidebar .nav-link.active')?.focus();else if(restore)$('#mobileMenu').focus();}
 $('#mobileMenu').onclick=()=>setMenu(!$('#sidebar').classList.contains('open'),true);
 $('#menuScrim').onclick=()=>setMenu(false,true);mobileQuery.addEventListener('change',()=>setMenu(false));setMenu(false);
 const originalGo=go;go=function(page){if(page==="admin"&&!canWrite){toast("Entre com uma conta administrativa.");page="inicio";}if(!$('#page-'+page))return;originalGo(page);setMenu(false);$$('.nav-link[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(location.hash!=='#'+page)history.pushState(null,'','#'+page);document.title=$('#pageName').textContent+' | BSX — Basketball Street Xanxerê';};
