@@ -4,6 +4,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, creat
 import { getFirestore, doc, onSnapshot, runTransaction, collection, setDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const firebaseConfig={apiKey:'AIzaSyCX-yyiJNhLhUhHiI4Zj65lOMTuke6jTT4',authDomain:'bsxx-ac151.firebaseapp.com',projectId:'bsxx-ac151',storageBucket:'bsxx-ac151.firebasestorage.app',messagingSenderId:'823755977058',appId:'1:823755977058:web:75ca57faed24692e7efc3b',measurementId:'G-14X1PEQ78W'};
 const app=initializeApp(firebaseConfig), auth=getAuth(app), store=getFirestore(app);
+auth.languageCode = "pt-BR";
 // Analytics is optional and only starts after explicit consent.
 if(localStorage.getItem('bsx_analytics_consent')==='yes')isSupported().then(ok=>{if(ok)getAnalytics(app)}).catch(()=>{});
 const ref=doc(store,'bsx','public');

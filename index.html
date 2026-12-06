@@ -23,12 +23,17 @@
       </a>
       <div class="city-tag"><span class="pulse"></span> XANXERÊ · SC</div>
       <nav class="nav">
-        <p class="nav-label">PLATAFORMA</p>
+        <p class="nav-label">MINHA CONTA</p>
+        <button class="nav-link" data-page="perfil"><span>◉</span> Meu perfil</button>
+        <p class="nav-label nav-gap">PLATAFORMA</p>
         <button class="nav-link active" data-page="inicio"><span>⌂</span> Visão geral</button>
         <button class="nav-link" data-page="rankings"><span>▤</span> Rankings</button>
         <button class="nav-link" data-page="equipes"><span>◉</span> Equipes</button>
         <button class="nav-link" data-page="jogadores"><span>♟</span> Jogadores</button>
         <button class="nav-link" data-page="desafios"><span>⚡</span> Desafios</button>
+        <button class="nav-link" data-page="rachao"><span>🏀</span> Rachão</button>
+        <button class="nav-link" data-page="videos"><span>▶</span> Vídeos</button>
+        <button class="nav-link" data-page="chat"><span>💬</span> Comunidade</button>
         <button class="nav-link" data-page="historico"><span>◷</span> Histórico oficial</button>
         <p class="nav-label nav-gap">GESTÃO</p>
         <button class="nav-link" data-page="admin"><span>⚙</span> Painel administrativo</button>
@@ -126,14 +131,18 @@
         <div class="panel table-panel"><div class="panel-head"><div><span class="eyebrow dark-eyebrow">ÚLTIMOS REGISTROS</span><h3>PARTIDAS REGISTRADAS</h3></div><span class="table-count" id="adminGameCount">0 REGISTROS</span></div><div id="adminGames" class="admin-games"></div></div>
       </section>
 
-      <footer class="footer"><span>© 2026 BSX — Basketball Street Xanxerê</span><span>FEITO PARA QUEM VIVE O BASQUETE <b>🏀</b></span></footer>
+      <section class="page" id="page-perfil"><div class="page-title-row"><div><span class="eyebrow">COMUNIDADE BSX</span><h1>Meu perfil</h1></div></div><div id="extra-perfil" class="extra-grid">Carregando…</div></section>
+<section class="page" id="page-rachao"><div class="page-title-row"><div><span class="eyebrow">COMUNIDADE BSX</span><h1>Rachão</h1></div></div><div id="extra-rachao" class="extra-grid">Carregando…</div></section>
+<section class="page" id="page-videos"><div class="page-title-row"><div><span class="eyebrow">COMUNIDADE BSX</span><h1>Vídeos</h1></div></div><div id="extra-videos" class="extra-grid">Carregando…</div></section>
+<section class="page" id="page-chat"><div class="page-title-row"><div><span class="eyebrow">COMUNIDADE BSX</span><h1>Comunidade</h1></div></div><div id="extra-chat" class="extra-grid">Carregando…</div></section>
+<footer class="footer"><span>© 2026 BSX — Basketball Street Xanxerê</span><span>FEITO PARA QUEM VIVE O BASQUETE <b>🏀</b></span></footer>
     </main>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><span class="eyebrow dark-eyebrow" id="modalEyebrow">BSX</span><h2 id="modalTitle">Novo registro</h2></div><button class="close-btn" id="closeModal" aria-label="Fechar janela">×</button></div><div id="modalBody"></div></div></div>
   <script src="app.js"></script>
-  <script src="upgrade.js"></script>
-  <script type="module" src="firebase.js"></script>
+  <script src="upgrade.js?v=6.1"></script>
+  <script type="module" src="firebase.js?v=6.1"></script>
 </body>
 </html>
