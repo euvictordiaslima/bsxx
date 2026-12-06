@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Basketball Street Xanxerê: equipes, jogadores, desafios e rankings do basquete de rua.">
+  <meta name="theme-color" content="#f47721">
+  <title>BSX — Basketball Street Xanxerê</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Pular para o conteúdo</a>
+  <button class="menu-scrim" id="menuScrim" aria-label="Fechar menu" tabindex="-1"></button>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="inicio">
+        <span class="brand-mark">BSX</span>
+        <span><strong>BSX</strong><small>BASKETBALL STREET<br>XANXERÊ</small></span>
+      </a>
+      <div class="city-tag"><span class="pulse"></span> XANXERÊ · SC</div>
+      <nav class="nav">
+        <p class="nav-label">PLATAFORMA</p>
+        <button class="nav-link active" data-page="inicio"><span>⌂</span> Visão geral</button>
+        <button class="nav-link" data-page="rankings"><span>▤</span> Rankings</button>
+        <button class="nav-link" data-page="equipes"><span>◉</span> Equipes</button>
+        <button class="nav-link" data-page="jogadores"><span>♟</span> Jogadores</button>
+        <button class="nav-link" data-page="desafios"><span>⚡</span> Desafios</button>
+        <button class="nav-link" data-page="historico"><span>◷</span> Histórico oficial</button>
+        <p class="nav-label nav-gap">GESTÃO</p>
+        <button class="nav-link" data-page="admin"><span>⚙</span> Painel administrativo</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="ball-icon">🏀</span><strong>O basquete é daqui.</strong><small>Uma comunidade. Uma cidade. Um jogo.</small></div>
+        <button class="nav-link" id="themeToggle"><span>◐</span> Alternar tema</button>
+      </div>
+    </aside>
+
+    <main class="main" id="mainContent" tabindex="-1">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>BSX</span><b>/</b><strong id="pageName">Visão geral</strong></div>
+        <div class="top-actions">
+          <span class="season-pill"><i></i> TEMPORADA 2026</span>
+          <button class="icon-btn" id="notifBtn" title="Notificações">♧<em id="notifCount">0</em></button>
+          <button class="avatar" id="userButton" title="Perfil">ENTRAR</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-inicio">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="eyebrow-line"></span> BASKETBALL STREET XANXERÊ</span>
+            <h1>O JOGO É <span>DAQUI.</span></h1>
+            <p>A casa do basquete de rua de Xanxerê. Acompanhe equipes, jogadores, desafios e resultados oficiais em um só lugar.</p>
+            <div class="hero-actions"><button class="btn btn-light" data-go="desafios">Explorar desafios <b>↗</b></button><button class="btn btn-outline-light" data-go="rankings">Ver rankings</button></div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-ball">🏀</div><div class="hero-stamp">XANXERÊ<br><b>SC · BR</b></div></div>
+          <div class="hero-index">01 <span>/ 06</span></div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow dark-eyebrow">ACOMPANHE A CENA</span><h2>BSX EM NÚMEROS</h2></div><span class="updated" id="cloudStatus">CONECTANDO AO FIREBASE</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Equipes cadastradas</span><b>◉</b></div><strong id="statTeams">00</strong><small>Na comunidade BSX</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Jogadores</span><b>♟</b></div><strong id="statPlayers">00</strong><small>Atletas cadastrados</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Partidas oficiais</span><b>🏀</b></div><strong id="statGames">00</strong><small>Resultados confirmados</small></article>
+          <article class="stat-card accent-stat"><div class="stat-top"><span>Desafios em aberto</span><b>⚡</b></div><strong id="statChallenges">00</strong><small>Movimentando a quadra</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel ranking-preview">
+            <div class="panel-head"><div><span class="eyebrow dark-eyebrow">QUEM ESTÁ NA FRENTE</span><h3>TOP EQUIPES</h3></div><button class="text-link" data-go="rankings">Ranking completo ↗</button></div>
+            <div id="homeRanking" class="mini-ranking"></div>
+          </section>
+          <section class="panel next-panel">
+            <div class="panel-head"><div><span class="eyebrow dark-eyebrow">NA AGENDA</span><h3>PRÓXIMOS DESAFIOS</h3></div><button class="text-link" data-go="desafios">Ver todos ↗</button></div>
+            <div id="homeChallenges"></div>
+          </section>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><strong>Transparência competitiva</strong><p>Desafios são organizados pelas equipes e não alteram estatísticas. Somente partidas oficiais confirmadas pelo administrador entram nos rankings da BSX.</p></div></div>
+      </section>
+
+      <section class="page" id="page-rankings">
+        <div class="page-title-row"><div><span class="eyebrow dark-eyebrow">DESEMPENHO OFICIAL</span><h1>RANKINGS <span>BSX</span></h1><p>Classificações calculadas exclusivamente com partidas oficiais confirmadas.</p></div><span class="official-tag">● DADOS OFICIAIS</span></div>
+        <div class="tabs"><button class="tab active" data-rank="teams">Equipes</button><button class="tab" data-rank="players">Jogadores</button></div>
+        <div class="panel table-panel"><div class="table-toolbar"><div><strong id="rankingTitle">Ranking de equipes</strong><small>Critérios: vitórias, pontos acumulados e partidas disputadas.</small></div><span class="table-count" id="rankingCount">04 EQUIPES</span></div><div class="table-hint">Deslize a tabela para ver todas as estatísticas →</div><div class="table-wrap" tabindex="0" role="region" aria-label="Tabela de classificação"><table><thead id="rankingHead"></thead><tbody id="rankingBody"></tbody></table></div></div>
+        <p class="footnote">Desempate: vitórias oficiais → pontuação acumulada → menor número de derrotas → nome da equipe/jogador em ordem alfabética.</p>
+      </section>
+
+      <section class="page" id="page-equipes">
+        <div class="page-title-row"><div><span class="eyebrow dark-eyebrow">REPRESENTE SUA QUEBRADA</span><h1>AS <span>EQUIPES</span></h1><p>Conheça as equipes que fazem o basquete acontecer em Xanxerê.</p></div><button class="btn btn-primary" id="addTeamBtn">＋ Cadastrar equipe</button></div>
+        <div class="filter-row"><input id="teamSearch" aria-label="Buscar equipe" class="search-input" placeholder="⌕  Buscar equipe..."><select id="teamModality" aria-label="Filtrar modalidade"><option value="">Todas as modalidades</option><option>X1</option><option>X2</option><option>X3</option><option>X4</option><option>X5</option></select></div>
+        <div class="team-grid" id="teamGrid"></div>
+      </section>
+
+      <section class="page" id="page-jogadores">
+        <div class="page-title-row"><div><span class="eyebrow dark-eyebrow">TALENTO EM QUADRA</span><h1>JOGADORES <span>BSX</span></h1><p>Atletas cadastrados na comunidade de basquete.</p></div><button class="btn btn-primary" id="addPlayerBtn">＋ Cadastrar jogador</button></div>
+        <div class="filter-row"><input id="playerSearch" aria-label="Buscar jogador" class="search-input" placeholder="⌕  Buscar jogador..."><select id="playerTeamFilter" aria-label="Filtrar equipe"><option value="">Todas as equipes</option></select></div>
+        <div class="player-grid" id="playerGrid"></div>
+      </section>
+
+      <section class="page" id="page-desafios">
+        <div class="page-title-row"><div><span class="eyebrow dark-eyebrow">A QUADRA ESTÁ CHAMANDO</span><h1>ÁREA DE <span>DESAFIOS</span></h1><p>Combine confrontos diretamente com outras equipes. Desafios não são partidas oficiais.</p></div><button class="btn btn-primary" id="newChallengeBtn">＋ Criar desafio</button></div>
+        <div class="notice compact-notice"><span>⚡</span><div><strong>Jogo marcado pela comunidade</strong><p>Aceitar ou concluir um desafio não gera vitórias, derrotas, pontos ou alterações nos rankings oficiais.</p></div></div>
+        <div class="tabs challenge-tabs"><button class="tab active" data-challenge-filter="all">Todos</button><button class="tab" data-challenge-filter="pending">Pendentes</button><button class="tab" data-challenge-filter="accepted">Aceitos</button><button class="tab" data-challenge-filter="done">Concluídos</button></div>
+        <div class="challenge-list" id="challengeList"></div>
+      </section>
+
+      <section class="page" id="page-historico">
+        <div class="page-title-row"><div><span class="eyebrow dark-eyebrow">MEMÓRIA DA QUADRA</span><h1>HISTÓRICO <span>OFICIAL</span></h1><p>Consulte confrontos e resultados confirmados pela administração.</p></div><span class="official-tag">● SOMENTE OFICIAIS</span></div>
+        <div class="filter-row"><input id="historySearch" aria-label="Buscar equipe no histórico" class="search-input" placeholder="⌕  Buscar equipe..."><select id="historyModality" aria-label="Filtrar modalidade"><option value="">Todas as modalidades</option><option>X1</option><option>X2</option><option>X3</option><option>X4</option><option>X5</option></select></div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section class="page" id="page-admin">
+        <div class="page-title-row"><div><span class="eyebrow dark-eyebrow">ACESSO RESTRITO</span><h1>PAINEL <span>ADMINISTRATIVO</span></h1><p>Gerencie partidas oficiais e mantenha a integridade dos dados da BSX.</p></div><span class="admin-tag">⚙ ADMINISTRADOR</span></div>
+        <div class="admin-warning"><b>⚠ Área administrativa restrita</b><span>Somente administradores autorizados podem alterar registros.</span></div>
+        <div class="admin-grid">
+          <div class="panel admin-card"><div class="panel-head"><div><span class="eyebrow dark-eyebrow">REGISTRO COMPETITIVO</span><h3>PARTIDA OFICIAL</h3></div><span class="admin-icon">🏀</span></div><p>Registre o placar de uma partida realizada. Ao confirmar, as estatísticas oficiais serão recalculadas.</p><button class="btn btn-primary full-btn" id="newOfficialBtn">＋ Registrar partida</button></div>
+          <div class="panel admin-card"><div class="panel-head"><div><span class="eyebrow dark-eyebrow">CONTROLE DE DADOS</span><h3>FERRAMENTAS</h3></div><span class="admin-icon">⌘</span></div><p>Confira os registros e mantenha um histórico de alterações e anulações.</p><button class="btn btn-secondary full-btn" id="auditBtn">Ver registro de auditoria</button></div>
+        </div>
+        <div class="panel table-panel"><div class="panel-head"><div><span class="eyebrow dark-eyebrow">ÚLTIMOS REGISTROS</span><h3>PARTIDAS REGISTRADAS</h3></div><span class="table-count" id="adminGameCount">0 REGISTROS</span></div><div id="adminGames" class="admin-games"></div></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 BSX — Basketball Street Xanxerê</span><span>FEITO PARA QUEM VIVE O BASQUETE <b>🏀</b></span></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><span class="eyebrow dark-eyebrow" id="modalEyebrow">BSX</span><h2 id="modalTitle">Novo registro</h2></div><button class="close-btn" id="closeModal" aria-label="Fechar janela">×</button></div><div id="modalBody"></div></div></div>
+  <script src="app.js"></script>
+  <script type="module" src="firebase.js"></script>
+</body>
+</html>

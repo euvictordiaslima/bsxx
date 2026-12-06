@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function admin() { return request.auth != null && request.auth.uid == 'Xjj2JnLt0CfUtE34DnkGMm7ZrD12'; }
+  match /bsx/public {
+   allow read: if true;
+   allow create, update: if admin() && request.resource.data.keys().hasOnly(['teams','players','challenges','games','audit','revision']) && request.resource.data.teams is list && request.resource.data.players is list && request.resource.data.challenges is list && request.resource.data.games is list && request.resource.data.audit is list && request.resource.data.revision is int;
+   allow delete: if false;
+  }
+ }
+}
