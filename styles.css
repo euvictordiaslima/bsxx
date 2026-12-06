@@ -12,3 +12,4 @@ body{font-size:15px;line-height:1.5}body.dark{--muted:#bdb7af;color-scheme:dark}
 @media(max-width:350px){.stats-grid{grid-template-columns:1fr}.hero h1{font-size:44px}.breadcrumb span,.breadcrumb b{display:none}.hero-actions .btn{flex-basis:100%}.topbar{gap:4px}.panel{padding:12px}.table-panel{padding:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 [hidden]{display:none!important}.avatar#userButton{width:auto;min-width:42px;padding:0 10px;font-size:11px}
+.community-logo{width:100%;height:100%;object-fit:contain;border-radius:10px}.account-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.roster{margin-top:16px}.modal .field{margin-bottom:12px}.modal label{overflow-wrap:anywhere}.avatar#userButton{width:auto;padding:0 12px;border-radius:10px}.modal input[type=file]{max-width:100%}

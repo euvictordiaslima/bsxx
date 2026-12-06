@@ -1,8 +1,7 @@
-BSX 3.1 — Firebase / administrador único
-1. No console https://console.firebase.google.com/project/bsxx-ac151, crie o Cloud Firestore em modo produção.
-2. Em Firestore > Regras, cole firestore.rules e publique.
-3. Em Authentication > Sign-in method, habilite E-mail/senha. Em Users, crie sua conta administrativa e copie o UID.
-4. O único administrador autorizado é victor128w@gmail.com, UID Xjj2JnLt0CfUtE34DnkGMm7ZrD12. Não é necessário criar a coleção admins. Para trocar o administrador, altere o UID em firebase.js e firestore.rules e publique as regras novamente.
-5. Sirva a pasta por HTTP/HTTPS (ex.: VS Code Live Server ou Firebase Hosting). Não abra por file://. Entre pelo botão ENTRAR.
-6. Cadastre equipes, jogadores, desafios e partidas reais. Nenhum dado de exemplo é importado do navegador. O documento bsx/public é criado na primeira gravação.
-Visitantes leem os dados públicos; apenas administradores alteram registros. Não cadastre dados pessoais sem autorização. Analytics está integrado, mas desativado até consentimento (interface de consentimento ainda não implementada). Pontos individuais não são inferidos do placar coletivo; ficam zero até implementar lançamento individual. Banco usa um documento compartilhado, adequado a uma fase inicial, com limite Firestore de 1 MiB por documento. Não é uma arquitetura final de grande escala. Não houve teste com o projeto Firebase real.
+BSX 4.0 Comunidade
+1. Faça backup do projeto e dos dados existentes. Publique firestore.rules no Firebase Console antes de abrir a nova versão. As coleções teams e players são criadas automaticamente; bsx/public mantém os registros antigos e partidas oficiais.
+2. Authentication: habilite Email/senha. O UID administrativo continua o mesmo. Não coloque senhas no código.
+3. Abra index.html pelo Live Server ou hospedagem HTTPS. Cadastro, login e recuperação usam Firebase Authentication.
+4. Cada usuário comum possui uma equipe identificada pelo UID. Logos JPEG reduzidos a 192px ficam no Firestore, sem Cloud Storage. Jogadores são desativados em vez de excluídos para preservar histórico.
+5. Plano Spark: sujeito às cotas gratuitas do Firebase; não exige Storage ou funções pagas. Não há garantia de capacidade ilimitada.
+6. Teste com duas contas comuns e uma admin: criação, edição própria, tentativa de edição cruzada, partida oficial e recuperação de senha. Testes reais não executados nesta entrega.
