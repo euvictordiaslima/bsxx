@@ -68,3 +68,12 @@ let numberStop793;onAuthStateChanged(auth,u=>{numberStop793?.();if(!u)return;num
 
 window.roster794={edit:(id,data)=>updateDoc(doc(store,'players',id),data),remove:(id)=>runTransaction(store,async tx=>{const a=doc(store,'players',id),l=doc(store,'playerLinks',id);const [as,ls]=await Promise.all([tx.get(a),tx.get(l)]);if(!as.exists()||ls.data()?.rosterId!==id)throw Error('Vínculo antigo: revise o cadastro antes de remover.');const tid=as.data().teamId;if(id===tid||window.ownerMap791?.[id]===tid)throw Error('O proprietário não pode ser removido.');tx.delete(a);tx.delete(l);}),stats:(id,data)=>setDoc(doc(store,'statAdjustments794',id),data),resetStats:id=>deleteDoc(doc(store,'statAdjustments794',id))};
 onSnapshot(collection(store,'statAdjustments794'),s=>window.bsxExtra?.('statAdjustments794',s.docs.map(d=>({...d.data(),id:d.id}))),fail);
+
+window.recruit798={
+ listen:(tid,cb,err)=>onSnapshot(query(collection(store,'joinRequests798'),where('teamId','==',tid),limit(100)),s=>cb(s.docs.map(d=>({...d.data(),id:d.id}))),err),
+ request:tid=>setDoc(doc(store,'joinRequests798',auth.currentUser.uid),{teamId:tid,status:'pending',at:serverTimestamp()}),
+ cancel:()=>updateDoc(doc(store,'joinRequests798',auth.currentUser.uid),{status:'cancelled'}),
+ available:yes=>yes?setDoc(doc(store,'recruitment798',auth.currentUser.uid),{available:true}):deleteDoc(doc(store,'recruitment798',auth.currentUser.uid)),
+ respond:(id,yes)=>runTransaction(store,async tx=>{const r=doc(store,'joinRequests798',id),rs=await tx.get(r);if(rs.data()?.status!=='pending')throw Error('Pedido indisponível');if(!yes){tx.update(r,{status:'declined'});return;}const tid=rs.data().teamId,p=doc(store,'profiles',id),a=doc(store,'players',id),l=doc(store,'playerLinks',id);const [ps,as,ls,ts]=await Promise.all([tx.get(p),tx.get(a),tx.get(l),tx.get(doc(store,'teams',tid))]);if(!ps.exists()||as.exists()||ls.exists()||!ts.exists())throw Error('Jogador já vinculado ou equipe indisponível.');tx.set(a,{name:ps.data().name,teamId:tid,number:0,position:'Ala',active:true});tx.set(l,{rosterId:id});tx.update(r,{status:'accepted'});})};
+onSnapshot(collection(store,'recruitment798'),s=>window.recruitData798?.('available',s.docs.map(d=>d.id)),fail);
+let recruitStop798;onAuthStateChanged(auth,u=>{recruitStop798?.();window.recruitData798?.('mine',null);if(u)recruitStop798=onSnapshot(doc(store,'joinRequests798',u.uid),s=>window.recruitData798?.('mine',s.exists()?s.data():null),fail);});
