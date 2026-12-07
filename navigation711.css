@@ -11,3 +11,15 @@ body.dark{--nav-bg:#151b24;--nav-text:#e5ebf3;--nav-muted:#9ba9bd;--nav-hover:#2
 @media(max-width:1100px){#sidebar{width:min(290px,86vw);z-index:60;transform:translateX(-105%);visibility:hidden}#sidebar.open{transform:none;visibility:visible}.main,.menu62-open .main{margin-left:0!important}.topbar{gap:6px}}
 @media(max-width:480px){.main{padding-inline:10px}.page-title-row h1{font-size:34px}.panel,.extra-card{border-radius:13px}.topbar{gap:4px}}
 @media(prefers-reduced-motion:reduce){#sidebar,.main,.btn,.small-btn{transition:none}}
+
+/* Theme and navigation corrections */
+body{--bsx-wall-overlay:rgb(248 250 252 / max(.88,var(--bsx-shade,.85)));--panel:var(--card);background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed}
+body.dark{--bsx-wall-overlay:rgb(12 15 20 / var(--bsx-shade,.85))}
+body:not(.dark){--ink:#172334;--text:#172334;--muted:#526174;--card:#fff;--paper:#f2f5f9;--line:#dce3ec;--soft:#eef2f7}
+body:not(.dark) .recruitList798 article,body:not(.dark) .recruitHero798,body:not(.dark) .recruitTabs798{background:var(--card);color:var(--ink);border-color:var(--line)}
+body:not(.dark) .recruitHero798{background:linear-gradient(115deg,#fff0e4,#fff 70%)}
+body:not(.dark) .recruitList798 small,body:not(.dark) .recruitHero798 p{color:var(--muted);opacity:1}
+body:not(.dark) .page-title-row,body:not(.dark) footer{color:var(--ink)}
+#sidebar .nav-link{flex-shrink:0;white-space:nowrap}#sidebar .nav{overflow-x:hidden}#sidebar .nav-label{flex-shrink:0}
+@media(min-width:1101px){body #sidebar:not(.open),body.dark #sidebar:not(.open){width:var(--rail);min-width:0;max-width:var(--rail);padding-inline:8px}body #sidebar.open,body.dark #sidebar.open{width:var(--nav-wide);max-width:var(--nav-wide)}body #sidebar:not(.open) .nav-link,body.dark #sidebar:not(.open) .nav-link{font-size:0;gap:0;padding:10px 0;justify-content:center;border-left-width:1px}body #sidebar:not(.open) .nav-link>span{margin:0;flex:0 0 21px}body #sidebar:not(.open) #themeToggle{font-size:0;justify-content:center;padding:8px}body #sidebar:not(.open) #themeToggle span{font-size:18px}body #sidebar:not(.open) .brand{justify-content:center;padding-inline:0}body #sidebar:not(.open) .nav{padding:0}}
+@media(max-width:1100px){body #sidebar:not(.open),body.dark #sidebar:not(.open){transform:translateX(-105%);visibility:hidden}body #sidebar.open,body.dark #sidebar.open{width:min(290px,86vw);transform:none;visibility:visible}}
