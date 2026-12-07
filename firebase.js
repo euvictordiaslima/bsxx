@@ -41,3 +41,6 @@ window.admin68={removeTeam:(id,community)=>runTransaction(store,async tx=>{const
 
 let notificationStop;onAuthStateChanged(auth,u=>{notificationStop?.();window.bsxNotifications?.([],true);if(u)notificationStop=onSnapshot(query(collection(store,'inboxes',u.uid,'notifications'),orderBy('at','desc'),limit(100)),s=>window.bsxNotifications?.(s.docs.map(d=>({...d.data(),id:d.id})),false),e=>window.bsxNotificationError?.(e));});
 window.notificationCloud={read:id=>updateDoc(doc(store,'inboxes',auth.currentUser.uid,'notifications',id),{read:true})};
+
+window.postsCloud72={listen:(count,cb,err)=>onSnapshot(query(collection(store,'officialPosts'),orderBy('createdAt','desc'),limit(count)),s=>cb(s.docs.map(d=>({...d.data(),id:d.id}))),err),create:d=>setDoc(doc(collection(store,'officialPosts')),{...d,createdAt:serverTimestamp(),updatedAt:serverTimestamp()}),edit:(id,d)=>updateDoc(doc(store,'officialPosts',id),{...d,updatedAt:serverTimestamp()}),remove:id=>deleteDoc(doc(store,'officialPosts',id))};
+window.postsReady72?.();
