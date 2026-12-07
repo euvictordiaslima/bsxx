@@ -11,3 +11,19 @@
 .p612-sunset:after{border:3px solid #fb7185;box-shadow:0 0 8px #fbbf24;}
 .p612-pixel:after{border:3px dashed #67e8f9;box-shadow:0 0 8px #2563eb;}
 .p612-galaxy:after,.p612-lightning:after{animation:p612spin 9s linear infinite}@media(prefers-reduced-motion:reduce){.p612-avatar:after{animation:none!important}}
+
+/* Notification avatars are independent of profile-card sizing. */
+#inbox614{min-width:0;display:grid;gap:10px}
+#inbox614 .inbox-toolbar614{margin:0 0 4px;gap:8px}
+#inbox614 .inbox-row614{display:grid;grid-template-columns:48px minmax(0,1fr) 9px;gap:12px;align-items:center;min-width:0;min-height:76px;padding:12px;border:1px solid #8792a333;border-radius:14px;box-sizing:border-box;white-space:normal}
+#inbox614 .inbox-avatar616{display:grid;place-items:center;width:48px;height:48px;min-width:48px;max-width:48px;flex:none;overflow:visible}
+#inbox614 .inbox-avatar616 .p612-avatar{--avatar-size:40px;width:40px;height:40px;min-width:40px;max-width:40px;min-height:40px;max-height:40px;flex:none;margin:0;display:inline-grid;grid-template:40px / 40px;box-sizing:border-box}
+#inbox614 .inbox-avatar616 img{display:block;width:40px;height:40px;min-width:0;max-width:40px;max-height:40px;object-fit:cover;border-radius:50%;margin:0}
+#inbox614 .inbox-avatar616 .p612-avatar:after{inset:-2px;border-width:2px}
+#inbox614 .inbox-copy616{min-width:0;overflow-wrap:anywhere;display:grid;gap:3px}
+#inbox614 .inbox-copy616 small{margin:0;font-size:12px;line-height:1.4}
+#inbox614 .inbox-row614 i{grid-column:3;grid-row:1}
+#inbox614 .full-btn{margin-top:4px}
+.modal:has(#inbox614){width:min(560px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;overflow-x:hidden}
+.modal:has(#inbox614) .modal-head{margin:0 0 18px}
+@media(max-width:420px){#inbox614 .inbox-row614{grid-template-columns:42px minmax(0,1fr) 9px;gap:8px;padding:9px}#inbox614 .inbox-avatar616{width:42px;min-width:42px;max-width:42px}#inbox614 .inbox-toolbar614{align-items:flex-start}}
