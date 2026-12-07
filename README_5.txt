@@ -1,7 +1,0 @@
-BSX 5 — atualização incremental (não é a implementação integral dos 12 requisitos).
-1. Faça backup do Firestore e das regras atuais. Não exclua bsx/public, teams ou players.
-2. No console bsxx-ac151, mantenha Authentication e-mail/senha. Publique firestore.rules após revisar/testar no simulador.
-3. Abra index.html pelo Live Server. Teste com administrador e duas contas comuns.
-4. Para Hosting Spark: instale Node.js, npm install -g firebase-tools, firebase login, firebase use bsxx-ac151, firebase deploy --only hosting. Execute na pasta deste projeto. Não habilite cobrança.
-Novos recursos: filtro geral, perfil público armazenado, rachão público com adesão transacional e estados, rachão privado visível ao criador, vídeos YouTube, chat global limitado a 40 mensagens e intervalo de 3 segundos, denúncias gravadas. Dados anteriores preservados.
-Limitações: não implementados convites privados, chats privados/equipe/evento, notificações completas, ranking individual separado, medalhas, painel de denúncias/suspensão, edição de vídeos, logo comunitária, gráficos e migração de perfis para jogadores oficiais. Denúncias e suspensões podem ser administradas pelo console. Limites de consultas: 200 perfis/vídeos e 100 rachões por consulta. Chat não tem paginação. Regras não testadas no emulador; JavaScript verificado por node --check. Não publicar em produção sem testar. O chat tem intervalo mínimo mas não proteção completa contra abuso. Não há garantia de disponibilidade ao exceder cotas Spark.

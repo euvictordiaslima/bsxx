@@ -1,3 +1,0 @@
-BSX 6.12 — Perfil personalizado
-Publique firestore.rules atualizado antes de usar os novos campos. Faça backup das regras anteriores. Substitua os arquivos do site e atualize com Ctrl+F5.
-Meu perfil > Personalizar perfil: foto estática, GIF até 60 KB ou link HTTPS direto, enfeite e nota musical por link direto de áudio. A reprodução é manual e pausa a rádio. Use mídias autorizadas; links externos podem falhar e revelar IP ao servidor externo. Não há upload de áudio. Perfis antigos continuam compatíveis. Teste com administrador e conta comum antes de publicar. Nenhum teste no Firebase real foi executado.

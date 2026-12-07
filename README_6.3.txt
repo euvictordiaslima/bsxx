@@ -1,2 +1,0 @@
-BSX 6.3 — Rádio
-Substitua os arquivos pela nova versão e abra pelo Live Server. Não é necessário alterar as regras 6.2. A rádio começa minimizada; clique no ícone musical para abrir. A playlist usa os registros existentes da coleção radio. O botão de minimizar não pausa o áudio. Links diretos HTTPS de MP3, OGG, WAV e M4A continuam necessários. Utilize músicas autorizadas. Não foram realizados testes no Firebase real.
