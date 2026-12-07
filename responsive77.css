@@ -1,0 +1,49 @@
+/* Responsive layout, loaded after previous themes. */
+.mobile-chat-nav77{display:none}
+.main,.page,.panel,.extra-card,.content-grid>*,.admin-grid>*,.extra-grid>*{min-width:0}
+img,video,iframe{max-width:100%}
+.table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.modal{max-width:100%;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+#extra-chat .social-side66>*:not(.social-list67){flex:0 0 auto}
+#extra-chat .social-list67{min-height:0;overflow:auto}
+#extra-chat .message-content{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1100px){.menu62-open .main{margin-left:0}.sidebar{z-index:50}.main{padding-inline:clamp(10px,2.5vw,24px)} }
+@media(max-width:900px){
+#extra-chat .social-layout66{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:clamp(360px,72dvh,720px);gap:8px;min-width:0}
+#extra-chat .mobile-chat-nav77{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--card);padding:6px;border:1px solid var(--line);border-radius:12px}
+.mobile-chat-nav77 button{min-height:44px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.mobile-chat-nav77 button[aria-pressed=true]{background:var(--bsx-accent,#f68a45);color:#18120d}
+#extra-chat .social-layout66[data-mobile-view=contacts] .conversation67,#extra-chat .social-layout66[data-mobile-view=conversation] .social-side66{display:none!important}
+#extra-chat .social-side66,#extra-chat .conversation67{height:100%;max-height:none;min-height:0;overflow:hidden}
+#extra-chat .social-side66{padding:12px;gap:8px}
+#extra-chat .social-list67{flex:1 1 0;max-height:none;min-height:0;overflow-y:auto}
+#extra-chat .social-top67 h3{font-size:18px}
+#extra-chat .global67{padding:6px}
+#extra-chat .contact67,#extra-chat .profile67{min-height:44px}
+#extra-chat .conversation67 .chat-messages{height:0;min-height:0;max-height:none;flex:1 1 0;padding:10px}
+#extra-chat .conversation67 .chat-heading,#extra-chat .conversation67 #chatSend{padding:10px}
+#extra-chat #chatSend input,#extra-chat #chatSend select{font-size:16px}
+#extra-chat #chatSend button{min-height:44px}
+#extra-chat .media-attach[open]{max-height:110px;overflow:auto}
+#extra-chat .message-content{max-width:calc(100% - 48px)}
+#extra-chat .chat-media{max-width:100%;max-height:180px}
+.admin-content71{grid-template-columns:minmax(0,1fr)}
+.admin-scroll71,#adminGames,#requests66 .extra-card{max-height:clamp(180px,48dvh,380px);overflow:auto}
+#page-postagens .posts-layout72{grid-template-columns:minmax(0,1fr)}
+#page-postagens .posts-aside72{position:static;grid-row:auto}
+#postsScroll73{height:clamp(260px,60dvh,650px)}
+}
+@media(max-width:600px){
+.main{margin-left:0!important;padding-inline:10px}
+.topbar{gap:6px;min-width:0}.breadcrumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.top-actions{flex-shrink:0;gap:4px}
+.page-title-row h1{font-size:clamp(28px,9vw,44px);overflow-wrap:anywhere}
+.page-title-row,.filter-row,.form-grid,.extra-grid,.admin-grid,.content-grid,#extra-perfil{min-width:0;grid-template-columns:minmax(0,1fr)}
+.form-control,input,select,textarea{max-width:100%;min-width:0;font-size:16px}
+.modal-backdrop{padding:8px}.modal{width:100%;max-height:calc(100dvh - 16px)}
+.admin-tabs71{flex-wrap:wrap}.admin-tabs71 button{flex:1 1 28%;min-height:44px}
+.manage-profile,.manage68,.admin-radio71,.post-actions72,.feed-toolbar73{flex-wrap:wrap;gap:8px}
+.manage-profile button,.manage68 button{min-height:40px}
+.radio63{bottom:max(8px,env(safe-area-inset-bottom));right:8px}.radio63 .r63-launch{width:40px;height:40px}
+#page-chat{padding-bottom:48px}
+}
+@media(max-width:900px) and (max-height:500px){#extra-chat .social-layout66{height:420px}}
