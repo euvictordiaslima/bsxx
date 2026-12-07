@@ -130,6 +130,7 @@ renderAdmin6=function(){
  const oldSearch=$('#profileSearch6')?.value||'';
  renderAdminBase71();if(!canWrite)return;
  const cards=[...adminSection.children];
+ const brandButton=document.createElement('button');brandButton.className='small-btn';brandButton.type='button';brandButton.textContent='Alterar logo oficial BSX';brandButton.onclick=()=>window.bsxBrandEditor?.();cards[0]?.append(brandButton);
  const groups=['settings','radio','people','moderation','teams','teams','records'];
  const tabs=[['people','Jogadores'],['teams','Equipes'],['records','Registros'],['moderation','Denúncias'],['radio','Rádio'],['settings','Aparência']];
  const nav=document.createElement('nav');nav.className='admin-tabs71';nav.setAttribute('aria-label','Seções administrativas');

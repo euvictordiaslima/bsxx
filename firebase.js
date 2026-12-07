@@ -44,3 +44,6 @@ window.notificationCloud={read:id=>updateDoc(doc(store,'inboxes',auth.currentUse
 
 window.postsCloud72={listen:(count,cb,err)=>onSnapshot(query(collection(store,'officialPosts'),orderBy('createdAt','desc'),limit(count)),s=>cb(s.docs.map(d=>({...d.data(),id:d.id}))),err),create:d=>setDoc(doc(collection(store,'officialPosts')),{...d,createdAt:serverTimestamp(),updatedAt:serverTimestamp()}),edit:(id,d)=>updateDoc(doc(store,'officialPosts',id),{...d,updatedAt:serverTimestamp()}),remove:id=>deleteDoc(doc(store,'officialPosts',id))};
 window.postsReady72?.();
+
+window.bsxBrandCloud={save:logo=>setDoc(doc(store,'settings','brand'),{logo})};
+onSnapshot(doc(store,'settings','brand'),s=>window.bsxBrandUpdate?.(s.data()?.logo||''),e=>console.warn('Logo BSX',e));
