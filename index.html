@@ -17,8 +17,8 @@
 <link rel="stylesheet" href="competition611.css?v=6.11">
 <link rel="stylesheet" href="profile612.css?v=6.16">
 <link rel="stylesheet" href="final7.css?v=7.0">
-<link rel="stylesheet" href="ultimate71.css?v=7.1">
-<link rel="stylesheet" href="posts72.css?v=7.2">
+<link rel="stylesheet" href="ultimate71.css?v=7.4">
+<link rel="stylesheet" href="posts72.css?v=7.3">
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Pular para o conteúdo</a>
@@ -138,7 +138,7 @@
           <div class="panel admin-card"><div class="panel-head"><div><span class="eyebrow dark-eyebrow">REGISTRO COMPETITIVO</span><h3>PARTIDA OFICIAL</h3></div><span class="admin-icon">🏀</span></div><p>Registre o placar de uma partida realizada. Ao confirmar, as estatísticas oficiais serão recalculadas.</p><button class="btn btn-primary full-btn" id="newOfficialBtn">＋ Registrar partida</button></div>
           <div class="panel admin-card"><div class="panel-head"><div><span class="eyebrow dark-eyebrow">CONTROLE DE DADOS</span><h3>FERRAMENTAS</h3></div><span class="admin-icon">⌘</span></div><p>Confira os registros e mantenha um histórico de alterações e anulações.</p><button class="btn btn-secondary full-btn" id="auditBtn">Ver registro de auditoria</button></div>
         </div>
-        <div class="panel table-panel"><div class="panel-head"><div><span class="eyebrow dark-eyebrow">ÚLTIMOS REGISTROS</span><h3>PARTIDAS REGISTRADAS</h3></div><span class="table-count" id="adminGameCount">0 REGISTROS</span></div><div id="adminGames" class="admin-games"></div></div>
+        <div class="panel table-panel"><div class="panel-head"><div><span class="eyebrow dark-eyebrow">ÚLTIMOS REGISTROS</span><h3>PARTIDAS REGISTRADAS</h3></div><span class="table-count" id="adminGameCount">0 REGISTROS</span></div><div id="adminGames" class="admin-games" tabindex="0" aria-label="Partidas registradas"></div></div>
       </section>
 
       <section class="page" id="page-perfil"><div class="page-title-row"><div><span class="eyebrow">COMUNIDADE BSX</span><h1>Meu perfil</h1></div></div><div id="extra-perfil" class="extra-grid">Carregando…</div></section>
@@ -146,15 +146,15 @@
 <section class="page" id="page-rachao"><div class="page-title-row"><div><span class="eyebrow">COMUNIDADE BSX</span><h1>Rachão</h1></div></div><div id="extra-rachao" class="extra-grid">Carregando…</div></section>
 <section class="page" id="page-videos"><div class="page-title-row"><div><span class="eyebrow">COMUNIDADE BSX</span><h1>Vídeos</h1></div></div><div id="extra-videos" class="extra-grid">Carregando…</div></section>
 <section class="page" id="page-chat"><div class="page-title-row"><div><span class="eyebrow">COMUNIDADE BSX</span><h1>Comunidade</h1></div></div><div id="extra-chat" class="extra-grid">Carregando…</div></section>
-<section class="page" id="page-postagens"><div class="page-title-row"><div><span class="eyebrow">BSX / SOCIAL</span><h1>Postagens</h1><p>Notícias, momentos e novidades da comunidade.</p></div><button id="postNew72" class="primary-btn" hidden>＋ Nova postagem</button></div><div class="posts-layout72"><div><div id="postsStatus72" role="status"></div><div id="postsFeed72"></div><button id="postsMore72" class="small-btn" hidden>Carregar mais</button></div><aside class="panel posts-aside72"><span class="eyebrow">INSTAGRAM OFICIAL</span><h2>@conta.bsx</h2><p>Acompanhe a comunidade também no Instagram.</p><a href="https://www.instagram.com/conta.bsx/" target="_blank" rel="noopener noreferrer">Visitar Instagram ↗</a></aside></div></section><footer class="footer"><span>© 2026 BSX — Basketball Street Xanxerê</span><span>FEITO PARA QUEM VIVE O BASQUETE <b>🏀</b></span></footer>
+<section class="page" id="page-postagens"><header class="feed-hero73"><div><span class="eyebrow">BSX / SOCIAL CLUB</span><h1>Dentro da <em>quadra.</em></h1><p>Os momentos, histórias e novidades do basquete de Xanxerê.</p></div><button id="postNew72" class="primary-btn" hidden>＋ Nova postagem</button></header><div class="feed-toolbar73"><div class="feed-tabs73" aria-label="Filtrar publicações"><button data-filter="all" aria-pressed="true">Todas</button><button data-filter="pinned" aria-pressed="false">Fixadas</button><button data-filter="reel" aria-pressed="false">Reels</button></div><input id="postSearch73" type="search" placeholder="Buscar publicações" aria-label="Buscar publicações"></div><div class="posts-layout72"><div class="feed-column73"><div id="postsStatus72" role="status"></div><div id="postsScroll73" tabindex="0" aria-label="Feed de postagens"><div id="postsFeed72"></div><button id="postsMore72" class="small-btn" hidden>Carregar mais publicações</button></div><button id="postsTop73" class="small-btn">↑ Voltar ao início do feed</button></div><aside class="panel posts-aside72"><span class="eyebrow">CANAL OFICIAL</span><div class="feed-brand73"><span class="post-logo72">BSX</span><div><h2>@conta.bsx</h2><small>Basketball Street Xanxerê</small></div></div><p>Da quadra para a comunidade. Acompanhe os bastidores e os melhores momentos.</p><a class="feed-follow73" href="https://www.instagram.com/conta.bsx/" target="_blank" rel="noopener noreferrer">Seguir no Instagram ↗</a><hr><div id="feedCount73" aria-live="polite"></div><p class="feed-tip73">Escolha uma publicação para visualizar o conteúdo original.</p></aside></div></section><footer class="footer"><span>© 2026 BSX — Basketball Street Xanxerê</span><span>FEITO PARA QUEM VIVE O BASQUETE <b>🏀</b></span></footer>
     </main>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><span class="eyebrow dark-eyebrow" id="modalEyebrow">BSX</span><h2 id="modalTitle">Novo registro</h2></div><button class="close-btn" id="closeModal" aria-label="Fechar janela">×</button></div><div id="modalBody"></div></div></div>
   <script src="app.js?v=6.11"></script>
-  <script src="upgrade.js?v=7.1"></script>
-  <script src="posts72.js?v=7.2"></script>
+  <script src="upgrade.js?v=7.4"></script>
+  <script src="posts72.js?v=7.3"></script>
   <script type="module" src="firebase.js?v=7.2"></script>
 </body>
 </html>
