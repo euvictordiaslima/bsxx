@@ -161,6 +161,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act=
 
 
 function accountLabel793(p){if(!p)return 'Jogador';const link=extra.playerLinks?.find(l=>l.rosterId===p.id);const profile=extra.profiles.find(x=>x.id===(link?.id||p.id));const id=profile?.id||p.id;const n=extra.accountNumbers?.find(x=>x.id===id)?.number;return (profile?.name||p.name||'Jogador')+(n?' #'+n:'');}
+window.accountLabel793=accountLabel793;
 const admin793=renderAdmin6;renderAdmin6=function(){admin793();if(!canWrite)return;const list=$('#profileList6');if(!list)return;const pending=extra.profiles.filter(p=>!extra.accountNumbers?.some(n=>n.id===p.id));if(pending.length){const b=document.createElement('button');b.className='small-btn';b.textContent='Gerar números das contas ('+pending.length+')';b.onclick=async()=>{b.disabled=true;try{await numberCloud793.migrate(pending.map(p=>p.id));toast('Números registrados.');}catch(e){toast(e.message);}finally{b.disabled=false;}};list.before(b);}};
 const extra793=window.bsxExtra;window.bsxExtra=function(kind,rows){extra793(kind,rows);if(kind==='accountNumbers')renderAll();};
 
