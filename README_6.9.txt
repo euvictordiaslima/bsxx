@@ -1,0 +1,5 @@
+BSX 6.9 — Quadras e mapas
+Faça backup das regras anteriores. Publique firestore.rules e os arquivos desta versão juntos. Não apague documentos existentes.
+Administrador: Quadras > Cadastrar quadra. Informe nome, endereço, descrição, logo e coordenadas reais (latitude/longitude decimal). No OpenStreetMap, localize a quadra e use a opção de compartilhar o ponto para obter as coordenadas. Nenhuma quadra fictícia foi criada.
+Rachão: escolha uma quadra cadastrada. As coordenadas são copiadas para preservar o local histórico mesmo se a quadra for excluída. Rachões antigos sem coordenadas continuam visíveis, mas não têm mapa. O mapa é aberto sob demanda por incorporação do OpenStreetMap; não exige chave ou cobrança, sujeito às políticas e disponibilidade do serviço. Não há busca automática de endereços. O botão Como chegar abre o Google Maps externo.
+Teste com admin e conta comum: criar/editar/excluir quadra, criar rachão, abrir mapa, tentar gravar quadra como usuário comum (deve falhar). Regras não testadas no emulador.
